@@ -1,6 +1,7 @@
 #include "my_main.h"
 #include "main.h"
 #include "delay.h"
+#include "radio_socket.h"
 #include <cstdio>
 
 /* void my_main(void)
@@ -14,7 +15,7 @@
 }
 */
 
-void my_main(void)
+/* void my_main(void)
 {
     delayInit();
 
@@ -28,7 +29,41 @@ void my_main(void)
         HAL_GPIO_TogglePin(LD1_GPIO_Port, LD1_Pin);
     }
 }
+*/
+
+ void my_main(void)
+{
+    delayInit();
+
+    while (1)
+    {
+        printf("AN\r\n");
+        socketOn();
+        HAL_GPIO_WritePin(LD1_GPIO_Port, LD1_Pin, GPIO_PIN_SET);
+        HAL_Delay(3000);
+
+        printf("AUS\r\n");
+        socketOff();
+        HAL_GPIO_WritePin(LD1_GPIO_Port, LD1_Pin, GPIO_PIN_RESET);
+        HAL_Delay(3000);
+    }
+}
 
 
+/*void my_main(void)
+{
+    delayInit();
 
+ while (1)
+    {
+        HAL_GPIO_WritePin(RF_SEND_GPIO_Port, RF_SEND_Pin, GPIO_PIN_SET);
+        printf("PF13 SET   -> LED an\r\n");
+        HAL_Delay(2000);
+
+        HAL_GPIO_WritePin(RF_SEND_GPIO_Port, RF_SEND_Pin, GPIO_PIN_RESET);
+        printf("PF13 RESET -> LED aus\r\n");
+        HAL_Delay(2000);
+    }
+}
+*/
 
