@@ -42,3 +42,7 @@ mfccs/
 # --- Secrets (e.g. future ESP32/WiFi credentials) ---
 secrets.h
 .env
+
+# --- X-CUBE-AI outputs with absolute local paths ---
+.ai/
+network_generate_report.txt
