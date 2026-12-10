@@ -1,0 +1,44 @@
+# ==========================================
+# projektpraktikum-alexa – STM32CubeIDE + Python + macOS
+# ==========================================
+
+# --- Build output: regenerated on every build,
+#     contains absolute local paths ---
+Debug/
+Release/
+
+# --- Eclipse/CubeIDE workspace: user name, local paths, logs ---
+.metadata/
+RemoteSystemsTempFiles/
+
+# --- Debug launch configs: absolute paths, ST-LINK serial number ---
+*.launch
+
+# --- Machine-specific CubeIDE/CubeMX files (regenerated) ---
+.settings/language.settings.xml
+.mxproject
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# --- Audio recordings and training data (large) ---
+*.wav
+*.npy
+mfccs/
+
+# --- Downloaded archives (unpack outside the repo) ---
+*.zip
+
+# --- macOS system files ---
+.DS_Store
+._*
+
+# --- Editor settings ---
+.vscode/
+
+# --- Secrets (e.g. future ESP32/WiFi credentials) ---
+secrets.h
+.env
