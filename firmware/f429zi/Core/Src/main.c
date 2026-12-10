@@ -22,6 +22,8 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
+#include "my_main.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -90,6 +92,8 @@ int main(void)
   MX_GPIO_Init();
   MX_USART3_UART_Init();
   /* USER CODE BEGIN 2 */
+
+  my_main(); //
 
   /* USER CODE END 2 */
 
@@ -286,6 +290,22 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
+
+int __io_putchar(int ch)
+{
+  uint8_t c = ch & 0xFF;
+  HAL_UART_Transmit(&huart3, &c, 1, 10);
+  return ch;
+}
+
+int _write(int file, char *ptr, int len)
+{
+  for (int i = 0; i < len; i++)
+  {
+    __io_putchar(*ptr++);
+  }
+  return len;
+}
 
 /* USER CODE END 4 */
 
