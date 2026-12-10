@@ -15,7 +15,8 @@ RemoteSystemsTempFiles/
 *.launch
 
 # --- Machine-specific CubeIDE/CubeMX files (regenerated) ---
-.settings/language.settings.xml
+**/.settings/language.settings.xml
+**/.settings/stm32cubeide.project.prefs
 .mxproject
 
 # --- Python ---
