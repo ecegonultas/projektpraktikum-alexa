@@ -68,7 +68,7 @@
 }
 */
 
-void my_main(void)
+/* void my_main(void)
 {
     delayInit();
     micStart();
@@ -83,6 +83,30 @@ void my_main(void)
             {
                 printf("Level: %ld\r\n", (long)micLevel());
             }
+        }
+    }
+}
+*/
+
+void my_main(void)
+{
+    delayInit();
+    micStart();
+    printf("Bereit, warte 3 s...\r\n");
+
+    while (1)
+    {
+        if (micRecordingStarted())
+        {
+            printf("Aufnahme beginnt\r\n");
+        }
+        if (micRecordingDone())
+        {
+            printf("Aufnahme fertig: %lu Samples in %lu ms\r\n",
+                   (unsigned long)REC_LENGTH,
+                   (unsigned long)micRecordingDurationMs());
+            HAL_Delay(500);      // let the room get quiet again
+            micRearm();
         }
     }
 }
