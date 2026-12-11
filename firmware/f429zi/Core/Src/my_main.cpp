@@ -113,7 +113,7 @@
 }
 */
 
-void my_main(void)
+/* void my_main(void)
 {
     delayInit();
     micStart();
@@ -129,3 +129,67 @@ void my_main(void)
         }
     }
 }
+*/
+
+namespace {
+
+// Each step is 1.6x the previous one (logarithmic, like dB)
+const int32_t LED_STEPS[LED_COUNT] = {
+    250, 400, 640, 1024, 1638, 2621, 4194, 6711, 10737, 17180
+};
+
+uint8_t levelToLeds(int32_t level)
+{
+    uint8_t n = 0;
+    while (n < LED_COUNT && level >= LED_STEPS[n])
+    {
+        n++;
+    }
+    return n;
+}
+
+} // namespace
+
+void my_main(void)
+{
+    delayInit();
+    micStart();
+    printf("Bereit, warte 3 s...\r\n");
+
+    bool socketIsOn = false;
+
+    while (1)
+    {
+        // 1.6: show the volume continuously
+        if (micNewLevel())
+        {
+            ledBarShow(levelToLeds(micLevel()));
+        }
+
+        // 1.6 + 1.7: threshold exceeded -> toggle socket, recording runs in background
+        if (micRecordingStarted())
+        {
+            printf("Aufnahme beginnt\r\n");
+            socketIsOn = !socketIsOn;
+            if (socketIsOn)
+            {
+                socketOn();
+            }
+            else
+            {
+                socketOff();
+            }
+            printf("Steckdose %s\r\n", socketIsOn ? "AN" : "AUS");
+        }
+
+        if (micRecordingDone())
+        {
+            printf("Aufnahme fertig: %lu Samples in %lu ms\r\n",
+                   (unsigned long)REC_LENGTH,
+                   (unsigned long)micRecordingDurationMs());
+            HAL_Delay(500);
+            micRearm();
+        }
+    }
+}
+
