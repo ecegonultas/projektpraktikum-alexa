@@ -57,6 +57,8 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define LED0_Pin GPIO_PIN_6
+#define LED0_GPIO_Port GPIOE
 #define USER_Btn_Pin GPIO_PIN_13
 #define USER_Btn_GPIO_Port GPIOC
 #define MCO_Pin GPIO_PIN_0
@@ -77,6 +79,24 @@ void Error_Handler(void);
 #define LD1_GPIO_Port GPIOB
 #define RF_SEND_Pin GPIO_PIN_13
 #define RF_SEND_GPIO_Port GPIOF
+#define LED1_Pin GPIO_PIN_7
+#define LED1_GPIO_Port GPIOE
+#define LED2_Pin GPIO_PIN_8
+#define LED2_GPIO_Port GPIOE
+#define LED3_Pin GPIO_PIN_9
+#define LED3_GPIO_Port GPIOE
+#define LED4_Pin GPIO_PIN_10
+#define LED4_GPIO_Port GPIOE
+#define LED5_Pin GPIO_PIN_11
+#define LED5_GPIO_Port GPIOE
+#define LED6_Pin GPIO_PIN_12
+#define LED6_GPIO_Port GPIOE
+#define LED7_Pin GPIO_PIN_13
+#define LED7_GPIO_Port GPIOE
+#define LED8_Pin GPIO_PIN_14
+#define LED8_GPIO_Port GPIOE
+#define LED9_Pin GPIO_PIN_15
+#define LED9_GPIO_Port GPIOE
 #define RMII_TXD1_Pin GPIO_PIN_13
 #define RMII_TXD1_GPIO_Port GPIOB
 #define LD3_Pin GPIO_PIN_14
