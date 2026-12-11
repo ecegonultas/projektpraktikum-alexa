@@ -2,6 +2,7 @@
 #include "main.h"
 #include "delay.h"
 #include "radio_socket.h"
+#include "microphone.h"
 #include <cstdio>
 
 /* void my_main(void)
@@ -31,7 +32,7 @@
 }
 */
 
- void my_main(void)
+/* void my_main(void)
 {
     delayInit();
 
@@ -48,7 +49,7 @@
         HAL_Delay(3000);
     }
 }
-
+*/
 
 /*void my_main(void)
 {
@@ -67,3 +68,21 @@
 }
 */
 
+void my_main(void)
+{
+    delayInit();
+    micStart();
+
+    uint32_t blocks = 0;
+    while (1)
+    {
+        if (micNewLevel())
+        {
+            blocks++;
+            if (blocks % 32 == 0)    // 32 x 15.6 ms = ~0.5 s
+            {
+                printf("Level: %ld\r\n", (long)micLevel());
+            }
+        }
+    }
+}
