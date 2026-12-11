@@ -3,6 +3,7 @@
 #include "delay.h"
 #include "radio_socket.h"
 #include "microphone.h"
+#include "led_bar.h"
 #include <cstdio>
 
 /* void my_main(void)
@@ -88,7 +89,7 @@
 }
 */
 
-void my_main(void)
+/* void my_main(void)
 {
     delayInit();
     micStart();
@@ -107,6 +108,24 @@ void my_main(void)
                    (unsigned long)micRecordingDurationMs());
             HAL_Delay(500);      // let the room get quiet again
             micRearm();
+        }
+    }
+}
+*/
+
+void my_main(void)
+{
+    delayInit();
+    micStart();
+    printf("Bereit, warte 3 s...\r\n");
+
+    while (1)
+    {
+        for (uint8_t n = 0; n <= LED_COUNT; n++)
+        {
+            ledBarShow(n);
+            printf("%u LEDs\r\n", n);
+            HAL_Delay(300);
         }
     }
 }
